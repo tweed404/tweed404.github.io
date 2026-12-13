@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <!-- Скрипты — только наши файлы и официальный скрипт Telegram. Подставленный в страницу код
+       (onerror=…, <script> из данных) браузер не выполнит; в сеть страница не ходит никуда. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Ритм</title>
+  <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+  <link rel="stylesheet" href="styles.css?v=16">
+</head>
+<body>
+  <main id="view" class="view"></main>
+  <div id="dock" class="dock" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js?v=15"></script>
+  <script src="body.js?v=15"></script>
+  <script src="moves.js?v=15"></script>
+  <script src="food.js?v=15"></script>
+  <!-- trainer.js — демо-тренер для показа тренерам; людям не грузим. Вернуть демо: эта строка с <script src="trainer.js?v=15"></script> -->
+  <script src="fitcheck.js?v=15"></script>
+  <script src="store.js?v=15"></script>
+  <script src="app.js?v=17"></script>
+</body>
+</html>

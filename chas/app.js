@@ -170,10 +170,15 @@
     if (changed) Store.saveCfg(S.cfg);
   }
   function access() {
-    if (!S.test) return { st: 'none', price: CONFIG.price };
     const now = Date.now(), P = S.pass;
     const price = P && P.p ? P.p : CONFIG.price;
     const days = P && typeof P.d === 'number' ? P.d : CONFIG.trialDays;
+    if (!S.test) {  // теста ещё нет: оплатил сразу — подписка идёт, иначе «пока ничего»
+      const pe = P && P.x ? P.x * 1000 : 0;
+      if (S.paidNow) return { st: 'paid', until: Math.max(pe, now + 30 * DAY), price, days };
+      if (pe && now < pe + CONFIG.graceDays * DAY) return { st: 'paid', until: pe, price, days };
+      return { st: 'none', price, days };
+    }
     // месяц — от теста; но с ключом бота не раньше первого открытия и не позже чем через месяц после него
     // (иначе «стёр данные — прошёл тест заново — ещё месяц» работал бы бесконечно)
     const start = P ? Math.min(Math.max(S.test.at, P.t * 1000), P.t * 1000 + days * DAY) : S.test.at;
@@ -304,13 +309,22 @@
   // ===== экраны
   const SCREENS = {
     intro() {
+      // Вход: главная кнопка — подписка; «Попробовать бесплатно» — маленькая в углу → тест → месяц бесплатно.
+      // Оплатил, а теста ещё нет — подписка уже идёт, осталось пройти тест.
+      const a = access(), paid = a.st === 'paid';
+      const cta = paid ? '<button class="btn gold big" data-act="start">Пройти тест</button>'
+        : inTG ? `<button class="btn gold big" data-act="buy">Оформить за ${a.price} ⭐ в месяц</button>`
+          : '<button class="btn gold big" data-act="repass">Оформить в Telegram</button>';
       return `${top()}
         <section class="intro">
+          ${paid ? '' : '<div class="corner"><button class="tryfree" data-act="start">Попробовать бесплатно</button></div>'}
           <div class="dialw">${dial(null, null, null, false)}</div>
           <h1>В котором часу тебе проще всего продать?</h1>
-          <p class="lead">10 вопросов, пара минут. В конце — твои красные часы, тип покупателя и три правила под тебя.</p>
-          <div class="btns"><button class="btn gold big" data-act="start">Узнать свой час</button></div>
-          <p class="fine">Ответы остаются у тебя: в Telegram — в твоём облаке Telegram, в браузере — на этом устройстве. Никуда не отправляются.</p>
+          ${paid
+            ? `<p class="lead">Подписка до ${dateLong(a.until)}. Осталось пройти тест — 10 вопросов, пара минут.</p>`
+            : `<p class="lead">Тест покажет твои красные часы, тип покупателя и три правила под тебя. «Импульс» ловит покупки в слабый час: пауза на сутки — и решаешь на холодную.</p>`}
+          <div class="btns">${cta}</div>
+          <p class="fine">${paid ? '' : 'Звёзды Telegram, раз в 30 дней. Отменить можно в любой момент. '}Ответы остаются у тебя: в Telegram — в твоём облаке Telegram, в браузере — на этом устройстве. Никуда не отправляются.</p>
         </section>`;
     },
 
@@ -684,8 +698,9 @@
           tg.openInvoice('https://t.me/$' + inv, status => {
             if (status === 'paid') {
               S.paidNow = true; vib.ok();
-              toast('Оплачено ✓ Бот прислал ключ — дальше открывай приложение из его сообщения.');
-              reset('home');
+              toast(S.res ? 'Оплачено ✓ Бот прислал ключ — дальше открывай приложение из его сообщения.'
+                : 'Оплачено ✓ Осталось пройти тест — 10 вопросов.');
+              reset(S.res ? 'home' : 'intro');
             } else if (status === 'failed') toast('Оплата не прошла. Попробуй ещё раз или напиши /paysupport в боте.');
           });
           return;

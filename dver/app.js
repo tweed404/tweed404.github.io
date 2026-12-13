@@ -8,6 +8,7 @@
   const CONFIG = {
     bot: "tweed404door_bot",
     course: "../kod-rukami/?from=dver",       // курс на том же сайте; кнопка «назад» вернёт сюда
+    chas: "../chas/?from=dver",               // «Слабый час» — тоже Mini App на этом сайте, открывается здесь же
     ext: {
       yt: "https://www.youtube.com/@tweed404/videos",
       tt: "https://www.tiktok.com/@tweed404",
@@ -60,7 +61,7 @@
     },
     it() { location.href = CONFIG.course; },
     polka() { tg(botLink("polka"), true); },
-    chas() { tg(botLink("chas"), true); },
+    chas() { location.href = CONFIG.chas; },
     gift() { tg(botLink("gift"), true); },
     razbor() { tg(botLink("p_razbor"), true); },
   };

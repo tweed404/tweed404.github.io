@@ -7,6 +7,7 @@
   'use strict';
   const tg = window.Telegram && window.Telegram.WebApp;
   const inTG = !!(tg && tg.initData);
+  const FROM_DOOR = /[?&]from=dver(&|$)/.test(location.search);  // открыли из хаба «За дверью» — «назад» с первого экрана ведёт туда
   const ver = v => !!(tg && tg.isVersionAtLeast && tg.isVersionAtLeast(v));
   const C = window.Chas;
   const view = document.getElementById('view');
@@ -574,7 +575,7 @@
     if (anim) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); }
     else view.classList.remove('enter');
     if (cur.p && cur.p.fresh) cur.p.drawn = 1;
-    if (inTG && ver('6.1')) { if (stack.length > 1) tg.BackButton.show(); else tg.BackButton.hide(); }
+    if (inTG && ver('6.1')) { if (stack.length > 1 || FROM_DOOR) tg.BackButton.show(); else tg.BackButton.hide(); }
     bindInputs(cur.n);
   }
   function go(n, p) { stack.push({ n, p: p || {} }); S.cell = null; draw(true); window.scrollTo(0, 0); }
@@ -583,6 +584,7 @@
     const cur = stack[stack.length - 1];
     if (cur && cur.n === 'q') return ACT.qback();
     if (stack.length > 1) { stack.pop(); S.cell = null; draw(true); window.scrollTo(0, 0); }
+    else if (FROM_DOOR) location.href = '../dver/';
   }
   const redraw = () => { const y = window.scrollY; draw(false); window.scrollTo(0, y); };
 

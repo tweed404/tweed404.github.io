@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <!-- Хаб «За дверью» — кнопка меню бота-двери. Сервера нет: кнопки ведут в бота, в канал, в курс и наружу. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="За дверью: канал, курс «Код руками», тест «Слабый час», таблица прогрева, разборы.">
+  <title>За дверью</title>
+  <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <main class="view">
+    <header class="top">
+      <span class="logo">Tweed</span>
+      <span class="clock" aria-label="13:37">13:37</span>
+    </header>
+
+    <h1>За дверью</h1>
+    <p class="lead">То, что не помещается в минуту. Выбирай, куда.</p>
+
+    <button class="door tweed" data-act="join">
+      <span class="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M3 21h18M14.5 12.5v.01"/></svg>
+      </span>
+      <span class="tx">
+        <b>Вступить в канал</b>
+        <small>Полные разборы, списки, таблицы. Подай заявку — дверь откроют.</small>
+      </span>
+      <span class="chev" aria-hidden="true">›</span>
+    </button>
+
+    <h3>Разделы</h3>
+
+    <div class="card group">
+      <button class="item" data-act="it">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg>
+        </span>
+        <span class="tx">
+          <b>Попробуй себя в IT</b>
+          <small>Курс «Код руками»: от того, как устроен компьютер, до своих ботов и серверов. Основы — бесплатно.</small>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </button>
+      <button class="sub" data-act="polka">Этапы 2–5 и цены <span aria-hidden="true">›</span></button>
+    </div>
+
+    <button class="card item" data-act="chas">
+      <span class="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12V7.5M12 12l-3.2 1.6"/></svg>
+      </span>
+      <span class="tx">
+        <b>Твой слабый час</b>
+        <small>10 вопросов — и ты знаешь, в котором часу тебе проще всего продать.</small>
+      </span>
+      <span class="chev" aria-hidden="true">›</span>
+    </button>
+
+    <button class="card item" data-act="gift">
+      <span class="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.5h16M4 14.5h16M9.5 9.5V20M14.5 9.5V20"/></svg>
+      </span>
+      <span class="tx">
+        <b>Таблица прогрева</b>
+        <small>Подарок: «Таблица прогрева — 21 день». PDF придёт в чат.</small>
+      </span>
+      <span class="chev" aria-hidden="true">›</span>
+    </button>
+
+    <button class="card item" data-act="razbor">
+      <span class="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
+      </span>
+      <span class="tx">
+        <b>Прислать разбор</b>
+        <small>Тебе что-то продают? Рассылка, оффер, «куратор» в личке — пришли скрин.</small>
+      </span>
+      <span class="chev" aria-hidden="true">›</span>
+    </button>
+
+    <h3>Где ещё бывает Твид</h3>
+    <div class="soc">
+      <button data-ext="yt">YouTube</button>
+      <button data-ext="tt">TikTok</button>
+      <button data-ext="th">Threads</button>
+    </div>
+
+    <p class="fine">Личность: не найдена.</p>
+  </main>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
